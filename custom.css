@@ -1,0 +1,197 @@
+
+/* Thiru Moorthy portfolio custom components */
+.thiru-photo { display:grid; place-items:center; background:linear-gradient(145deg,#07552b,#087a3c 55%,#70f0a1); }
+.thiru-photo .initials { font:700 clamp(5rem,12vw,9rem)/1 "Space Grotesk",sans-serif; color:#fff; letter-spacing:-.1em; text-shadow:0 10px 35px #03180b88; }
+.work-art { height:170px; display:grid; place-items:center; margin:14px 0 22px; border-radius:18px; font-size:4.5rem; color:#baffce; background:radial-gradient(circle at 30% 20%,#168c49,#092416 70%); }
+.achievement-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.achievement-card { padding:28px; border:1px solid rgba(150,120,220,.2); border-radius:22px; background:rgba(255,255,255,.045); }
+.achievement-icon { display:block; font-size:2rem; margin-bottom:20px; }
+.achievement-card h3 { font:600 1.35rem "Space Grotesk",sans-serif; margin:12px 0; }
+.achievement-card p { color:var(--muted,#aaa); line-height:1.75; }
+.thiru-certificate-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.thiru-certificate-grid .certificate-card { overflow:hidden; border:1px solid rgba(150,120,220,.2); border-radius:20px; background:rgba(255,255,255,.045); }
+.thiru-certificate-grid .certificate-card img { width:100%; height:250px; object-fit:contain; background:#f5f2ed; padding:10px; display:block; }
+.thiru-certificate-grid .certificate-card > div { padding:18px; }
+.thiru-certificate-grid .certificate-card h3 { margin:8px 0 12px; font:600 1.05rem "Space Grotesk",sans-serif; }
+.thiru-certificate-grid .certificate-card a { color:#83f3a8; text-decoration:none; font-weight:600; }
+.thiru-work-grid .project-card { min-height:100%; }
+.site-footer { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:28px 6vw; border-top:1px solid rgba(150,120,220,.18); color:var(--muted,#aaa); }
+.site-footer p { margin:0; }
+@media(max-width:850px) { .thiru-certificate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) { .achievement-grid,.thiru-certificate-grid { grid-template-columns:1fr; } .site-footer { flex-direction:column; text-align:center; } }
+
+/* Profile photo and certificate showcase updates */
+.thiru-photo { background:linear-gradient(145deg,#07552b,#087a3c 55%,#70f0a1); }
+.thiru-photo img { width:100%; height:100%; object-fit:cover; object-position:center 18%; display:block; border-radius:inherit; }
+.thiru-photo .initials { display:none; }
+.thiru-certificate-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; margin-top:12px; }
+.thiru-certificate-grid .certificate-card { overflow:hidden; border:1px solid rgba(150,120,220,.25); border-radius:20px; background:rgba(255,255,255,.045); transition:transform .25s,border-color .25s,box-shadow .25s; }
+.thiru-certificate-grid .certificate-card:hover { transform:translateY(-5px); border-color:rgba(189,162,255,.75); box-shadow:0 15px 35px rgba(50,25,90,.22); }
+.thiru-certificate-grid .certificate-card img { width:100%; height:220px; object-fit:contain; background:#f5f2ed; padding:10px; display:block; }
+.thiru-certificate-grid .certificate-card > div { padding:18px; }
+.thiru-certificate-grid .certificate-card h3 { margin:8px 0 12px; font:600 1.05rem "Space Grotesk",sans-serif; }
+.certificate-view-btn { border:0; padding:0; background:none; color:#83f3a8; font:600 14px "DM Sans",sans-serif; cursor:pointer; }
+.certificate-view-btn:hover { color:#fff; }
+.other-certificates.is-hidden { display:none; }
+.all-certificates-wrap { display:flex; justify-content:center; margin:28px 0 8px; }
+.all-certificates-toggle { cursor:pointer; }
+.all-certificates-toggle .toggle-arrow { display:inline-block; margin-left:8px; transition:transform .2s; }
+.all-certificates-toggle[aria-expanded="true"] .toggle-arrow { transform:rotate(180deg); }
+.certificate-lightbox { position:fixed; inset:0; z-index:10020; display:none; align-items:center; justify-content:center; padding:70px 24px 30px; background:rgba(5,2,15,.94); backdrop-filter:blur(12px); }
+.certificate-lightbox.open { display:flex; }
+.certificate-lightbox figure { margin:0; max-width:94vw; max-height:88vh; display:flex; flex-direction:column; align-items:center; gap:12px; }
+.certificate-lightbox figure img { display:block; max-width:92vw; max-height:78vh; width:auto; height:auto; object-fit:contain; border-radius:10px; background:#fff; box-shadow:0 15px 60px rgba(0,0,0,.45); }
+.certificate-lightbox figcaption { color:#f0fff4; text-align:center; font-weight:600; }
+.certificate-lightbox-close { position:absolute; top:18px; right:22px; width:46px; height:46px; border:1px solid rgba(196,181,253,.4); border-radius:50%; background:#07552b; color:#fff; font-size:30px; cursor:pointer; }
+@media(max-width:850px) { .thiru-certificate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) { .thiru-certificate-grid { grid-template-columns:1fr; } .thiru-certificate-grid .certificate-card img { height:230px; } }
+
+/* Certificate layout refinement: consistent card heights and reliable expand/collapse. */
+#featuredCertificates, #otherCertificates { align-items:stretch; }
+#featuredCertificates .certificate-card, #otherCertificates .certificate-card { display:flex; flex-direction:column; min-width:0; height:100%; }
+#featuredCertificates .certificate-card > img, #otherCertificates .certificate-card > img { width:100%; height:230px; object-fit:contain; object-position:center; padding:14px; background:#f5f2ed; }
+#featuredCertificates .certificate-card > div, #otherCertificates .certificate-card > div { display:flex; flex:1; flex-direction:column; align-items:flex-start; gap:5px; }
+#featuredCertificates .certificate-card h3, #otherCertificates .certificate-card h3 { min-height:2.5em; line-height:1.25; }
+.certificate-view-btn { margin-top:auto; padding:9px 0 2px; }
+#otherCertificates.is-hidden { display:none !important; }
+#otherCertificates:not(.is-hidden) { display:grid !important; }
+@media(max-width:620px) { #featuredCertificates .certificate-card > img, #otherCertificates .certificate-card > img { height:210px; } }
+
+/* ORANGE THEME — warm orange accents with a deep charcoal background */
+:root {
+  --bg: #110d0a;
+  --panel: #1d1510;
+  --panel2: #2a1d14;
+  --text: #fff8f1;
+  --muted: #cbb8a7;
+  --purple: #20c66b;
+  --pink: #70f0a1;
+  --line: rgba(255, 177, 92, .16);
+}
+body { background: var(--bg); color: var(--text); }
+.site-header { background: rgba(17, 13, 10, .88); border-bottom-color: rgba(255, 145, 48, .18); }
+.brand-mark, .button-primary, .header-cta:hover, .all-certificates-toggle:hover {
+  background: linear-gradient(135deg, #087a3c, #36df79) !important;
+  color: #1b1008 !important;
+}
+.brand-dot, .gradient-text, .section-kicker, .certificate-view-btn,
+.contact-icon, .skill-symbol, .info-icon, .mini-icon, .cert-icon,
+.ibm-icon, .mern-icon, .linkedin-icon { color: #59e88d !important; }
+.gradient-text {
+  background: linear-gradient(100deg, #70f0a1 5%, #0aa34e 55%, #d2ffe0 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.button-primary, .button-secondary, .header-cta, .all-certificates-toggle,
+.project-details-btn, .web-card-button, .ibm-view-button {
+  border-color: rgba(255, 145, 48, .55) !important;
+}
+.button-secondary, .all-certificates-toggle { color: #83f3a8 !important; }
+.button-primary:hover, .button-secondary:hover, .project-details-btn:hover,
+.web-card-button:hover, .ibm-view-button:hover { box-shadow: 0 10px 28px rgba(240, 120, 24, .22) !important; }
+.ambient-one, .ambient-two { background: #20c66b !important; }
+.photo-glow { background: rgba(255, 130, 35, .25) !important; }
+.thiru-photo { background: linear-gradient(145deg, #07391e, #087a3c 55%, #70f0a1) !important; }
+.work-art { color: #d2ffe0 !important; background: radial-gradient(circle at 30% 20%, #168c49, #092416 70%) !important; }
+.skill-card:hover, .project-card:hover, .contact-card:hover,
+.achievement-card:hover { border-color: rgba(255, 157, 65, .55) !important; }
+.thiru-certificate-grid .certificate-card:hover { border-color: rgba(255, 165, 75, .8) !important; box-shadow: 0 15px 35px rgba(110, 48, 8, .28) !important; }
+.thiru-certificate-grid .certificate-card a, .certificate-view-btn { color: #83f3a8 !important; }
+.certificate-view-btn:hover { color: #d2ffe0 !important; }
+.site-footer { border-top-color: rgba(255, 145, 48, .2) !important; }
+.certificate-lightbox-close { background: #07552b !important; border-color: rgba(255, 177, 92, .55) !important; }
+::selection { background: #20c66b; color: #1b1008; }
+
+/* FULL GREEN THEME */
+:root {
+  --bg: #06140d;
+  --panel: #0d2116;
+  --panel2: #143321;
+  --text: #f0fff4;
+  --muted: #a8cbb4;
+  --purple: #20c66b;
+  --pink: #8cf0ae;
+  --line: rgba(91, 230, 139, .22);
+}
+body { background: #06140d !important; color: #f0fff4 !important; }
+.site-header { background: rgba(6,20,13,.94) !important; border-bottom-color: rgba(64,220,119,.25) !important; }
+.brand-mark, .button-primary, .header-cta:hover, .all-certificates-toggle:hover {
+  background: linear-gradient(135deg,#087a3c,#36df79) !important; color:#03180b !important;
+}
+.brand-dot, .gradient-text, .section-kicker, .certificate-view-btn, .contact-icon,
+.skill-symbol, .info-icon, .mini-icon, .cert-icon, .ibm-icon, .mern-icon, .linkedin-icon {
+  color:#59e88d !important;
+}
+.gradient-text {
+  background:linear-gradient(100deg,#b7ffce 0%,#39dc78 52%,#0aa34e 100%) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+}
+.button-primary,.button-secondary,.header-cta,.all-certificates-toggle,
+.project-details-btn,.web-card-button,.ibm-view-button { border-color:rgba(63,220,120,.58) !important; }
+.button-secondary,.all-certificates-toggle { color:#82f3a8 !important; }
+.button-primary:hover,.button-secondary:hover,.project-details-btn:hover,
+.web-card-button:hover,.ibm-view-button:hover { box-shadow:0 10px 28px rgba(22,190,91,.24) !important; }
+.ambient-one,.ambient-two { background:#16a653 !important; }
+.photo-glow { background:rgba(37,211,102,.25) !important; }
+.thiru-photo { background:linear-gradient(145deg,#07391e,#087a3c 55%,#70f0a1) !important; }
+.work-art { color:#baffce !important; background:radial-gradient(circle at 30% 20%,#168c49,#092416 70%) !important; }
+.skill-card:hover,.project-card:hover,.contact-card:hover,.achievement-card:hover { border-color:rgba(70,225,128,.62) !important; }
+.thiru-certificate-grid .certificate-card:hover { border-color:rgba(75,235,135,.82) !important; box-shadow:0 15px 35px rgba(3,90,39,.3) !important; }
+.thiru-certificate-grid .certificate-card a,.certificate-view-btn { color:#83f3a8 !important; }
+.certificate-view-btn:hover { color:#d2ffe0 !important; }
+.site-footer { border-top-color:rgba(64,220,119,.24) !important; }
+.certificate-lightbox { background:rgba(1,12,6,.96) !important; }
+.certificate-lightbox-close { background:#07552b !important; border-color:rgba(113,245,157,.65) !important; }
+::selection { background:#36df79; color:#03180b; }
+
+/* Reliable certificate interactions and consistent green styling */
+#otherCertificates[hidden], #otherCertificates.is-hidden { display:none !important; }
+#otherCertificates:not([hidden]):not(.is-hidden) { display:grid !important; }
+.certificate-view-btn { display:inline-flex; align-items:center; gap:6px; cursor:pointer; border:1px solid rgba(91,230,137,.4); border-radius:8px; padding:9px 13px; background:rgba(20,130,65,.16); color:#8af0ad !important; font-weight:700; }
+.certificate-view-btn:hover { background:rgba(35,170,85,.28); color:#d6ffe2 !important; }
+.all-certificates-toggle { cursor:pointer; }
+.certificate-lightbox { display:none; }
+.certificate-lightbox.open { display:flex !important; }
+.certificate-lightbox figure img { max-width:min(92vw,1100px); max-height:78vh; }
+
+/* CONSISTENT GREEN-ONLY ANIMATED FINISH */
+:root{--bg:#04130b;--panel:#0a2114;--panel2:#10351f;--text:#effff3;--muted:#a8cbb4;--purple:#25d879;--pink:#9bf5bb;--line:rgba(75,230,137,.24)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 15% 10%,rgba(18,145,70,.22),transparent 38%),radial-gradient(ellipse at 85% 75%,rgba(30,190,100,.15),transparent 40%),#04130b!important;color:#effff3!important;animation:greenGlow 12s ease-in-out infinite alternate}
+@keyframes greenGlow{0%{background-color:#04130b}100%{background-color:#082116}}
+.site-header,.certificate-card,.skill-card,.project-card,.contact-card,.achievement-card{border-color:rgba(75,230,137,.2)!important}
+.gradient-text{background-image:linear-gradient(100deg,#d2ffe0,#49e88a,#12a85b)!important}
+.button-primary,.brand-mark{background:linear-gradient(120deg,#087a3c,#39e783,#087a3c)!important;background-size:200% 200%!important;animation:greenShimmer 5s ease infinite;color:#03180b!important}
+@keyframes greenShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.skill-card,.project-card,.contact-card,.achievement-card,.certificate-card{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.skill-card:hover,.project-card:hover,.contact-card:hover,.achievement-card:hover,.certificate-card:hover{transform:translateY(-5px);border-color:#39df80!important;box-shadow:0 12px 34px rgba(16,190,90,.18)!important}
+.ambient-one,.ambient-two,.photo-glow{background:#18b866!important;box-shadow:0 0 55px rgba(36,220,120,.35)}
+.purple,.pink,.ibm-icon,.mern-icon,.linkedin-icon,.contact-icon,.skill-symbol,.info-icon,.mini-icon,.cert-icon{color:#65e99b!important}
+.button-secondary,.all-certificates-toggle,.certificate-view-btn{color:#9bf5bb!important;border-color:rgba(75,230,137,.55)!important}
+.certificate-lightbox{background:rgba(1,13,7,.97)!important}
+::selection{background:#39df80;color:#03180b}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Book contribution: cover-led layout with robotics / IoT visual language. */
+.book-feature-card{display:grid;grid-template-columns:minmax(220px, .72fr) minmax(0,1.28fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;padding:clamp(1.2rem,3vw,2.2rem);border:1px solid rgba(140,240,174,.22);border-radius:26px;background:linear-gradient(135deg,rgba(7,85,43,.28),rgba(6,20,13,.94));box-shadow:0 18px 55px rgba(0,0,0,.22)}
+.book-cover-frame{max-width:370px;margin-inline:auto;padding:10px;border-radius:18px;background:linear-gradient(145deg,#07552b,#20c66b,#8cf0ae);box-shadow:0 14px 40px rgba(32,198,107,.18)}
+.book-cover-frame img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:10px;background:#f4f4f0}
+.book-details h3{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.15;margin:.7rem 0}
+.book-details .book-editor{color:#a8cbb4;margin-top:1rem}
+.book-tech-icons{display:flex;gap:12px;margin:1.1rem 0;color:#8cf0ae}
+.book-tech-icons span{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(140,240,174,.3);border-radius:13px;background:rgba(32,198,107,.1);font-size:1.35rem;box-shadow:0 0 18px rgba(32,198,107,.08)}
+@media(max-width:700px){.book-feature-card{grid-template-columns:1fr}.book-cover-frame{max-width:min(100%,330px)}}
+
+/* Final single-hue override: remove every leftover violet/lavender surface. */
+:root{--purple:#20c66b;--pink:#8cf0ae;--line:rgba(140,240,174,.16)}
+body{background-color:#06140d!important;background-image:radial-gradient(ellipse at 12% 8%,rgba(32,198,107,.13),transparent 34%),radial-gradient(ellipse at 88% 35%,rgba(32,198,107,.08),transparent 30%)!important}
+.purple,.pink{background:rgba(32,198,107,.13)!important;color:#8cf0ae!important}
+.brand-mark,.profile-frame,.hero-photo-frame,.certificate-view-btn,.all-certificates-toggle,.header-cta,.button-primary{border-color:rgba(140,240,174,.45)!important}
+
+
+/* Home page LinkedIn brand icon */
+.social-row a { color: #35d879; font-size: 30px; display: inline-flex; align-items: center; justify-content: center; transition: transform .25s ease, color .25s ease; }
+.social-row a:hover { color: #78f0a7; transform: translateY(-3px); }
+.social-row a i { line-height: 1; }
